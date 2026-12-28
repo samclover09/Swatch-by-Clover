@@ -11,17 +11,18 @@ Swatch by Clover is an editorial, camera-led colour discovery studio. Upload a p
 
 ## Features
 
-- Upload an image or capture a photo using your device camera.
-- Extract dominant colours from an image in the browser.
-- Explore colour swatches with HEX and RGB values.
-- Compare extracted colours against an illustrative shade-reference set using CIE Lab colour distance.
-- Generate a five-colour palette.
-- Adapt the interface accent to the selected colour.
+- Upload JPG, PNG, or WEBP images, or capture a photo using your device camera.
+- Extract up to five dominant colour groups in the browser using canvas pixel sampling.
+- Explore extracted colours with HEX values and an illustrative nearest-shade reference.
+- Compare colours in CIE Lab using Euclidean Delta E (CIE76).
+- Generate a five-step tonal palette from the selected colour.
+- Adapt the studio accent colour to the active shade.
+- Save shades to a temporary, in-session collection.
 - Open Pinterest searches for visual inspiration.
 
 ## Design
 
-An editorial visual language with a warm paper palette, expressive serif typography, restrained mono labels, and botanical-inspired art direction. The interface is responsive and keeps the discovered colour at the centre of the experience.
+An editorial visual language with a warm paper palette, expressive serif typography, restrained mono labels, and botanical-inspired art direction. The responsive interface keeps the discovered colour at the centre of the experience.
 
 ## Technology
 
@@ -34,7 +35,10 @@ An editorial visual language with a warm paper palette, expressive serif typogra
 
 ## Run locally
 
+The Next.js application lives in the `src/` directory.
+
 ```bash
+cd src
 npm install
 npm run dev
 ```
@@ -43,15 +47,22 @@ Open http://localhost:3000.
 
 ## Colour matching note
 
-The current shade catalogue is a small illustrative reference set. The nearest-shade result is an approximation, not an official or licensed Pantone match. The current colour-distance comparison uses CIE Lab with Euclidean distance (CIE76), and dominant-colour extraction is a lightweight browser-side sampling approach.
+The current shade catalogue is a small illustrative reference set. The nearest-shade result is an approximation, not an official or licensed Pantone match. The current colour-distance comparison uses CIE Lab with Euclidean distance (CIE76), and dominant-colour extraction is a lightweight browser-side sampling approach. Screen colour can vary by display.
+
+## Current limitations
+
+- Saved shades are held in React state and reset when the page is refreshed.
+- The reference catalogue is intentionally small and is not Pantone data.
+- Pinterest inspiration opens a search page; it is not an embedded or curated wallpaper feed.
+- The app does not currently include accounts, cloud storage, or persistent scan history.
 
 ## Roadmap
 
 - Improve colour clustering and perceptual matching, including Delta E 2000.
 - Expand and document the shade-reference catalogue.
-- Save, revisit, export, and share palettes.
+- Add persistent collections, export, and shareable palettes.
 - Add curated wallpaper and inspiration discovery.
-- Add accounts and persistent collections.
+- Add accounts and scan history.
 
 ---
 
